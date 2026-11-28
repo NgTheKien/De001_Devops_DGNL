@@ -4,14 +4,14 @@ WORKDIR /src
 COPY . .
 RUN gradle bootJar --no-daemon
 
-# Giai doan chay: chi JRE 17 + jar
-FROM eclipse-temurin:17-jre-alpine
+# Giai doan chay: chi JRE 17 + jar (ban jammy co ca amd64 va arm64)
+FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
 
 ARG APP_VERSION=dev
 ENV APP_VERSION=${APP_VERSION}
 
-RUN addgroup -S shop && adduser -S shop -G shop
+RUN groupadd -r shop && useradd -r -g shop shop
 COPY --from=build --chown=shop:shop /src/build/libs/shoplite.jar app.jar
 USER shop
 

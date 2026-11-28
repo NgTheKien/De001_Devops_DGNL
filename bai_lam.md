@@ -42,5 +42,5 @@ Kiểm chứng: `git tag -a release-1 -m "Release 1" && git push origin release-
 |---|---|---|---|
 | 1 | Dán compose + nginx conf của junior, hỏi vì sao không lên | Chỉ ra trùng cổng 8080, `DB_PASS`, `DB_HOST: localhost`, nginx sai cổng 8081 | **Giữ**. Em tự kiểm lại từng lỗi bằng `docker compose logs` thấy đúng |
 | 2 | Hỏi cách để app chờ db sẵn sàng | Healthcheck `pg_isready` + `condition: service_healthy`. AI có gợi ý thêm script `wait-for-it.sh` | **Giữ** healthcheck, **bỏ** wait-for-it vì phải sửa Dockerfile, compose làm được rồi |
-| 3 | Hỏi healthcheck cho app | Ban đầu gợi ý `curl -f` | **Sửa** thành `wget -qO-` vì image temurin alpine không có curl, có wget của busybox |
+| 3 | Build trên Mac chip M lỗi `eclipse-temurin:17-jre-alpine: no match for platform` | Bản alpine của temurin 17 không có arm64, đổi sang `17-jre-jammy` (có cả amd64 và arm64) | **Giữ**. Đổi lệnh tạo user sang `groupadd/useradd` của Ubuntu. Healthcheck dùng `curl -fs` vì image jammy có sẵn curl |
 | 4 | Dán log lỗi release.yml | JDK 11, sai thư mục, secret không có, tên image chữ hoa | **Giữ**. Thêm `latest` và build-arg APP_VERSION theo phần nâng cao |
