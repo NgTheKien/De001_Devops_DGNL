@@ -8,3 +8,8 @@ build/
 .vscode/
 .DS_Store
 *.log
+
+# Biến môi trường có mật khẩu
+.env
+.env.*
+!.env.example
